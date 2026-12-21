@@ -23,5 +23,11 @@ export function parseCsvLine(line) {
  * (42, "text", null and [1,2] are all valid JSON but not rows).
  */
 export function parseJsonlLine(line) {
-  throw new Error('TODO: parseJsonlLine');
+
+  const value = JSON.parse(line);
+
+  if (typeof value !== 'object' || value === null || Array.isArray(value)){
+    throw new Error('not valid data type');
+  }
+  return value
 }

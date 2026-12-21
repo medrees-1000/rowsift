@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseCsvLine, parseJsonlLine } from '../src/parse.js';
 
-const todo = true; // change to false when you start this milestone
+const todo = false; // change to false when you start this milestone
 
 test('splits CSV fields', { todo }, () => {
   assert.deepEqual(parseCsvLine('a,b,c'), ['a', 'b', 'c']);

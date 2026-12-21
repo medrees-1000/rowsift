@@ -1,0 +1,8 @@
+id,name,age,active,joined
+1,Ada,36,true,2024-01-15
+2,"Hopper, Grace",45,false,2023-11-02
+3,,29,true,2024-03-09
+4,Linus,abc,true,2022-07-30
+5,Margaret,,true,
+6,Alan,41,maybe,2024-02-30
+7,"Said ""Sam""",33,false,2025-05-05

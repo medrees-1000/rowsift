@@ -1,0 +1,27 @@
+// Milestone 1: turn one line of text into data.
+
+/**
+ * Split one CSV line into its fields.
+ *   'a,b,c'            -> ['a', 'b', 'c']
+ *   'a,,c'             -> ['a', '', 'c']
+ *   '"Hopper, Grace",1' -> ['Hopper, Grace', '1']
+ *   '"say ""hi""",2'   -> ['say "hi"', '2']
+ * Throw an Error if a quote is opened and never closed.
+ *
+ * Hint: line.split(',') breaks on quoted commas. Walk the line one character
+ * at a time and keep a boolean: "am I inside quotes right now?"
+ *
+ * shortcut: a quoted field cannot span several lines, upgrade if your data needs it.
+ */
+export function parseCsvLine(line) {
+  throw new Error('TODO: parseCsvLine');
+}
+
+/**
+ * Parse one JSONL line into a plain object.
+ * Throw an Error if it is not valid JSON, or not an object
+ * (42, "text", null and [1,2] are all valid JSON but not rows).
+ */
+export function parseJsonlLine(line) {
+  throw new Error('TODO: parseJsonlLine');
+}

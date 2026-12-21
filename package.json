@@ -1,0 +1,13 @@
+{
+  "name": "rowsift",
+  "version": "0.1.0",
+  "description": "Validate and profile CSV/JSONL files with Node streams; split clean rows from bad ones.",
+  "type": "module",
+  "bin": { "rowsift": "bin/rowsift.js" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/rowsift.js examples/users.csv --schema examples/schema.json --out out"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

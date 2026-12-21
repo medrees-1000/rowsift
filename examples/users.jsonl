@@ -1,0 +1,5 @@
+{"id":1,"name":"Ada","age":36,"active":true,"joined":"2024-01-15"}
+{"id":2,"name":"Grace","active":false}
+{"id":"three","name":"Bad Id","active":true}
+this line is not json
+{"id":4,"name":null,"age":20,"active":true}

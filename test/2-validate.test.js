@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isEmpty, checkType, validateRow } from '../src/validate.js';
 
-const todo = true; // change to false when you start this milestone
+const todo = false; // change to false when you start this milestone
 
 test('knows what empty means', { todo }, () => {
   for (const v of [undefined, null, '', '  ']) assert.equal(isEmpty(v), true);

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createProfile, updateProfile, summarize } from '../src/profile.js';
 
-const todo = true; // change to false when you start this milestone
+const todo = false; // change to false when you start this milestone
 
 test('counts nulls and distinct values, with a cap', { todo }, () => {
   const profile = createProfile(['a']);

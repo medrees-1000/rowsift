@@ -2,7 +2,8 @@
 
 /** A value counts as empty if it is missing, null, or a blank string. */
 export function isEmpty(value) {
-  throw new Error('TODO: isEmpty');
+  return value == null ||
+    (typeof value === "string" && value.trim() === "");
 }
 
 /**
@@ -18,7 +19,27 @@ export function isEmpty(value) {
  * Hint: new Date('2024-02-30') silently rolls over to March. How could you notice?
  */
 export function checkType(value, type) {
-  throw new Error('TODO: checkType');
+  const isText = typeof value === 'string';
+  switch (type) {
+    case 'string':
+      return isText;
+    case 'integer':
+      return isText ? /^-?\d+$/.test(value) : Number.isInteger(value);
+    case 'number':
+      return isText
+        ? value.trim() !== '' && Number.isFinite(Number(value))
+        : Number.isFinite(value);
+    case 'boolean':
+      return typeof value === 'boolean' || value === 'true' || value === 'false';
+    case 'date': {
+      if (!isText || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+      const d = new Date(value + 'T00:00:00Z');
+      // Feb 30 rolls over to Mar 1, so the date must survive a round trip unchanged.
+      return !isNaN(d) && d.toISOString().slice(0, 10) === value;
+    }
+    default:
+      throw new Error(`unknown type: ${type}`);
+  }
 }
 
 /**
@@ -28,5 +49,13 @@ export function checkType(value, type) {
  * An empty optional field is fine. An empty required field is a problem.
  */
 export function validateRow(row, schema) {
-  throw new Error('TODO: validateRow');
+  const problems = [];
+  for (const [field, rules] of Object.entries(schema)) {
+    if (isEmpty(row[field])) {
+      if (rules.required) problems.push(`${field}: required`);
+    } else if (!checkType(row[field], rules.type)) {
+      problems.push(`${field}: expected ${rules.type}`);
+    }
+  }
+  return problems;
 }

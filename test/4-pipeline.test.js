@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { processFile } from '../src/pipeline.js';
 
-const todo = true; // change to false when you start this milestone
+const todo = false; // change to false when you start this milestone
 const schema = JSON.parse(await readFile(new URL('../examples/schema.json', import.meta.url), 'utf8'));
 
 async function run(input) {

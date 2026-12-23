@@ -2,6 +2,8 @@
 
 Check a CSV or JSONL file against a schema, split the good rows from the bad ones, and get a per-column report. Built on Node.js streams, so it handles files bigger than memory. No dependencies.
 
+**Live demo:** <https://medrees-1000.github.io/rowsift/demo.html>
+
 ## Why
 
 Bad rows in a data file usually surface late, as a crash halfway through an import. rowsift reads the file once, line by line, and tells you up front which rows are broken and why. Bad rows never stop the run; they are set aside with their line number and reasons.

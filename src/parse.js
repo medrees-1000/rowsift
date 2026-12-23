@@ -14,7 +14,30 @@
  * shortcut: a quoted field cannot span several lines, upgrade if your data needs it.
  */
 export function parseCsvLine(line) {
-  throw new Error('TODO: parseCsvLine');
+  const fields = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (inQuotes && char === '"' && line[i + 1] === '"') {
+      current += '"';
+      i++; // skip the second quote
+    } else if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === ',' && !inQuotes) {
+      fields.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }  
+  if (inQuotes) {
+  throw new Error("The quote is not closed");
+  }
+
+  fields.push(current);
+  return fields;
 }
 
 /**
